@@ -11,7 +11,7 @@ PICO_IP = "192.168.137.60"
 CAPTURE_URL = "http://" + CAM_IP + "/capture"
 PICO_URL = "http://" + PICO_IP
 
-SAVE_DIR = "saved_pcbs"
+SAVE_DIR = "../saved_pcbs"
 os.makedirs(SAVE_DIR, exist_ok=True)
 
 model = YOLO("last.pt")
