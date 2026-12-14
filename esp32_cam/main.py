@@ -6,15 +6,17 @@ import requests
 from ultralytics import YOLO
 
 CAM_IP = "192.168.137.50"
-PICO_IP = "192.168.137.60"
+PICO_IP = "10.95.14.90"
 
 CAPTURE_URL = "http://" + CAM_IP + "/capture"
 PICO_URL = "http://" + PICO_IP
 
-SAVE_DIR = "../saved_pcbs"
+SAVE_DIR = "saved_pcbs"
 os.makedirs(SAVE_DIR, exist_ok=True)
 
-model = YOLO("last.pt")
+from pathlib import Path
+MODEL_PATH = Path(__file__).resolve().parent.parent / "last.pt"
+model = YOLO(str(MODEL_PATH))
 last_action_time = 0
 session = requests.Session()
 
